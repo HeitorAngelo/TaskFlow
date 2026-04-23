@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow — Organizador de Tarefas</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="app">
+
+  
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <h1>Task<span>Flow</span></h1>
+    </div>
+
+    <div class="sidebar-section">Menu</div>
+
+    <div class="nav-item active" data-filter="all">
+      <span class="nav-icon">📋</span> Todas as tarefas
+      <span class="nav-count" id="count-all">0</span>
+    </div>
+    <div class="nav-item" data-filter="today">
+      <span class="nav-icon">🌅</span> Hoje
+      <span class="nav-count" id="count-today">0</span>
+    </div>
+    <div class="nav-item" data-filter="active">
+      <span class="nav-icon">⚡</span> Em andamento
+      <span class="nav-count" id="count-active">0</span>
+    </div>
+    <div class="nav-item" data-filter="overdue">
+      <span class="nav-icon">🔥</span> Atrasadas
+      <span class="nav-count" id="count-overdue">0</span>
+    </div>
+    <div class="nav-item" data-filter="done">
+      <span class="nav-icon">✅</span> Concluídas
+      <span class="nav-count" id="count-done">0</span>
+    </div>
+
+    <div class="sidebar-divider"></div>
+    <div class="sidebar-section">Projetos</div>
+    <div id="project-list"></div>
+
+    <div class="sidebar-footer">
+      <button class="btn-new-project" id="btn-new-project">+ Novo Projeto</button>
+    </div>
+  </aside>
+
+  
+  <main class="main">
+
+    
+    <div class="topbar">
+      <button id="menu-toggle" style="display:none;background:none;border:none;color:var(--text);font-size:20px;cursor:pointer;padding:4px 8px">☰</button>
+      <div class="topbar-title">Minhas Tarefas</div>
+
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="search-input" placeholder="Buscar tarefas..." />
+      </div>
+
+      <div class="filter-group">
+        <button class="filter-btn active" data-filter-btn="all">Tudo</button>
+        <button class="filter-btn" data-filter-btn="high">🔴 Alta</button>
+        <button class="filter-btn" data-filter-btn="today">📅 Hoje</button>
+      </div>
+
+      <div class="view-toggle">
+        <button class="view-btn active" data-view="list">≡ Lista</button>
+        <button class="view-btn" data-view="kanban">⊞ Kanban</button>
+      </div>
+    </div>
+
+    
+    <div class="content">
+
+      
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-icon purple">📋</div>
+          <div class="stat-info">
+            <div class="stat-value" id="stat-total">0</div>
+            <div class="stat-label">Total de tarefas</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon amber">⚡</div>
+          <div class="stat-info">
+            <div class="stat-value" id="stat-active">0</div>
+            <div class="stat-label">Em andamento</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon green">✅</div>
+          <div class="stat-info">
+            <div class="stat-value" id="stat-done">0</div>
+            <div class="stat-label">Concluídas</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon red">🔥</div>
+          <div class="stat-info">
+            <div class="stat-value" id="stat-overdue">0</div>
+            <div class="stat-label">Atrasadas</div>
+          </div>
+        </div>
+      </div>
+
+      
+      <div class="progress-section">
+        <div class="progress-header">
+          <span class="progress-title">Progresso geral</span>
+          <span class="progress-pct" id="progress-pct">0%</span>
+        </div>
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" id="progress-fill" style="width:0%"></div>
+        </div>
+      </div>
+
+      
+      <div class="add-task-form">
+        <div class="form-row-main">
+          <input
+            type="text"
+            id="new-title"
+            class="task-input"
+            placeholder="✏️  Adicionar nova tarefa... (Enter para salvar)"
+          />
+          <button class="btn-add" id="btn-add-task">
+            + Adicionar
+          </button>
+        </div>
+        <div class="form-row-meta">
+          <select id="new-priority">
+            <option value="low">🟢 Baixa</option>
+            <option value="medium" selected>🟡 Média</option>
+            <option value="high">🔴 Alta</option>
+          </select>
+          <select id="new-category">
+            <option value="">Categoria...</option>
+            <option value="Trabalho">💼 Trabalho</option>
+            <option value="Pessoal">👤 Pessoal</option>
+            <option value="Estudo">📚 Estudo</option>
+            <option value="Casa">🏠 Casa</option>
+            <option value="Saúde">💪 Saúde</option>
+          </select>
+          <input type="date" id="new-due" class="meta-input" />
+          <select id="sort-select" style="margin-left:auto">
+            <option value="created">Mais recentes</option>
+            <option value="due">Por vencimento</option>
+            <option value="priority">Por prioridade</option>
+            <option value="name">Por nome</option>
+          </select>
+        </div>
+      </div>
+
+      
+      <div class="section-header">
+        <div class="section-title">Tarefas</div>
+      </div>
+
+      
+      <div class="task-list" id="task-list"></div>
+
+      
+      <div class="kanban-board" id="kanban-board" style="display:none"></div>
+
+    </div>
+  </main>
+</div>
+
+
+<div class="toast-container" id="toast-container"></div>
+
+
+<div class="modal-overlay" id="edit-modal">
+  <div class="modal">
+    <h2>✏️ Editar Tarefa</h2>
+    <div class="modal-field">
+      <label>Título</label>
+      <input type="text" id="edit-title" placeholder="Título da tarefa" />
+    </div>
+    <div class="modal-field">
+      <label>Prioridade</label>
+      <select id="edit-priority">
+        <option value="low">🟢 Baixa</option>
+        <option value="medium">🟡 Média</option>
+        <option value="high">🔴 Alta</option>
+      </select>
+    </div>
+    <div class="modal-field">
+      <label>Categoria</label>
+      <select id="edit-category">
+        <option value="">Sem categoria</option>
+        <option value="Trabalho">💼 Trabalho</option>
+        <option value="Pessoal">👤 Pessoal</option>
+        <option value="Estudo">📚 Estudo</option>
+        <option value="Casa">🏠 Casa</option>
+        <option value="Saúde">💪 Saúde</option>
+      </select>
+    </div>
+    <div class="modal-field">
+      <label>Data de vencimento</label>
+      <input type="date" id="edit-due" />
+    </div>
+    <div class="modal-field">
+      <label>Notas</label>
+      <textarea id="edit-notes" placeholder="Anotações sobre esta tarefa..."></textarea>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" id="btn-cancel-edit">Cancelar</button>
+      <button class="btn-save" id="btn-save-edit">💾 Salvar</button>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal-overlay" id="proj-modal">
+  <div class="modal">
+    <h2>📁 Novo Projeto</h2>
+    <div class="modal-field">
+      <label>Nome do projeto</label>
+      <input type="text" id="proj-name" placeholder="Ex: Marketing Q4" />
+    </div>
+    <div class="modal-field">
+      <label>Cor</label>
+      <input type="color" id="proj-color" value="#7c6af5" style="width:60px;height:36px;padding:2px;border-radius:8px;cursor:pointer;" />
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" id="btn-cancel-proj">Cancelar</button>
+      <button class="btn-save" id="btn-save-proj">+ Criar Projeto</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
